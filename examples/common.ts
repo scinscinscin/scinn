@@ -1,6 +1,6 @@
-import { Sample, TrainingConfig } from "../src/network";
+import { TrainingConfig } from "../src/network";
 import { create_seed, fisher_yates, mulberry32 } from "../src/utils/rng";
-import { create_command } from "./utils/command";
+import { create_command } from "@scinorandex/scinimist";
 import { load_mnist, load_mnist_square } from "./utils/load_mnist";
 import { load_pos_multiple } from "./utils/load_pos";
 

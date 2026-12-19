@@ -1,5 +1,5 @@
 {
-  "name": "@scinorandex/nets",
+  "name": "@scinorandex/scinn",
   "version": "0.0.5",
   "description": "A TypeScript library for creating and training simple neural networks.",
   "main": "dist/index.js",
@@ -20,13 +20,14 @@
   "type": "commonjs",
   "devDependencies": {
     "@scinorandex/embeddings": "^0.0.1",
+    "@scinorandex/scinimist": "^0.0.1",
     "@scinorandex/slex": "^0.3.0",
     "@scinorandex/sparse": "^0.1.6",
     "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.6",
-    "vitest": "^5.1.0",
-    "tsx": "^4.23.15"
+    "vitest": "^5.1.0"
   },
   "dependencies": {}
 }

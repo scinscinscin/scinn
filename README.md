@@ -1,4 +1,4 @@
-## @scinorandex/nets
+## @scinorandex/scinn
 
 A TypeScript library for creating and training simple neural networks. 
 
