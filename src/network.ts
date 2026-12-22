@@ -43,8 +43,14 @@ export type TrainingConfig<T extends Benchmarker<any>> = {
   max_epochs?: number;
   batch_size?: number;
   learning_rate?: number | Optimizer;
+
+  /**
+   * The number of epochs between benchmarks evaluations against the validation set.
+   * Defaults to 10 epochs. Pass 0 or negative integer to disable benchamrks entirely.
+   */
   benchmark_every?: number;
   best_weights?: string;
+
   /**
    * Opt-in data-parallel training: split each mini-batch across this many
    * worker threads. The workers read the shared weights and write per-worker
@@ -343,9 +349,12 @@ export class NeuralNetwork<ReturnedStatistics = any> {
     const best_metric = config?.best_metric;
     const patience = config?.early_stop_patience;
 
-    console.log(
-      `Training for ${max_epochs} epoch(s), benchmarking every ${benchmark_every} epoch(s), early stopping after ${patience} stagnated evaluation(s)`,
-    );
+    let header = `Training for ${max_epochs} epoch(s)`;
+    if (benchmark_every >= 1) {
+      header += `, benchmarking every ${benchmark_every} epoch(s)`;
+      if (patience) header += `, early stopping after ${patience} stagnated evaluation(s)`;
+    }
+    console.log(header);
 
     // Data-parallel path: returns a promise; the serial path below stays
     // synchronous and returns `this` so existing call sites keep working.
@@ -366,7 +375,7 @@ export class NeuralNetwork<ReturnedStatistics = any> {
       const [epoch_loss, epoch_time] = this.run_epoch(samples, i, config);
       epoch_history.push({ loss: epoch_loss, time: epoch_time });
 
-      if (i % benchmark_every == 0) {
+      if (benchmark_every >= 1 && i % benchmark_every == 0) {
         const [figures, stats] = this.loss_fn.benchmark(this);
         benchmark_history.push({ epoch: i, stats });
 
@@ -431,7 +440,7 @@ export class NeuralNetwork<ReturnedStatistics = any> {
         const [epoch_loss, epoch_time] = await trainer.runEpoch(i, config);
         epoch_history.push({ loss: epoch_loss, time: epoch_time });
 
-        if (i % benchmark_every == 0) {
+        if (benchmark_every >= 1 && i % benchmark_every == 0) {
           const [figures, stats] = this.loss_fn.benchmark(this);
           benchmark_history.push({ epoch: i, stats });
 

@@ -1,12 +1,12 @@
 {
   "name": "@scinorandex/scinn",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "A TypeScript library for creating and training simple neural networks.",
   "main": "dist/index.js",
   "scripts": {
     "test": "vitest run",
     "tc": "tsc --noEmit",
-    "tc::build": "tsc --project tsconfig.build.json -noEmit",
+    "tc::build": "tsc --project tsconfig.build.json --noEmit",
     "build": "tsc --project tsconfig.build.json"
   },
   "keywords": [
@@ -15,8 +15,8 @@
     "deep-learning",
     "typescript"
   ],
-  "author": "",
-  "license": "ISC",
+  "author": "scinorandex",
+  "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
     "@scinorandex/embeddings": "^0.0.1",
